@@ -5,9 +5,13 @@ Welcome to the WGSExtractRepo wiki!
 Basically how I’m going is:
 
 1.⁠ ⁠Migrate the current stable and known to work system into a git repo + binary manifest json system.  Change as little as possible so I don’t break something inadvertently during this move and scope creep the refactoring needed to achieve this goal.
+
 2.⁠ ⁠⁠Make a release script that creates installer packages that reproduce the current dev release process.
+
 3.⁠ ⁠⁠Make a dev-init  / dev-launch system for developers to do active development with the  git repo
+
 4.⁠ ⁠⁠Test that this works clean install & reinstall / update, launches and is able to do it’s actions on the 3 platforms  + multiple installation methods <— I am here
+
 5.⁠ ⁠⁠Once the move is complete and we have the same functionality install wise we start “unpacking” and fixing other things up
 
 At the end of it we have a git repo we can collaborate with, can create install pacakages quickly, actively develop on that git repo and have a test system to know that our changes haven’t broken the current build
