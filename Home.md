@@ -1,5 +1,17 @@
 Welcome to the WGSExtractRepo wiki!
 
+## Git repo move plan
+
+Basically how I’m going is:
+
+1.⁠ ⁠Migrate the current stable and known to work system into a git repo + binary manifest json system.  Change as little as possible so I don’t break something inadvertently during this move and scope creep the refactoring needed to achieve this goal.
+2.⁠ ⁠⁠Make a release script that creates installer packages that reproduce the current dev release process.
+3.⁠ ⁠⁠Make a dev-init  / dev-launch system for developers to do active development with the  git repo
+4.⁠ ⁠⁠Test that this works clean install & reinstall / update, launches and is able to do it’s actions on the 3 platforms  + multiple installation methods <— I am here
+5.⁠ ⁠⁠Once the move is complete and we have the same functionality install wise we start “unpacking” and fixing other things up
+
+At the end of it we have a git repo we can collaborate with, can create install pacakages quickly, actively develop on that git repo and have a test system to know that our changes haven’t broken the current build
+
 ## Info dump of ideas / todos / context:
 
 - The manual has a long laundry list of items that have been suggested or thought of along the way. GIT is just one of hundreds. Upgrades of yleaf to v3 is another. Adding IGV would be a nice one in many respects. I could never figure out how to create the JSON they needed to load the desired BAM/CRAM and/or VCF on startup. And then also to add some interesting tracks like all the Y SNP names, Gene Names, etc. People are always wanting to run that tool. Starting up gene.iobio.io using a supplied file is another interesting one. Proper installers on the platforms (e.g. ndis on Windows, .dmg on MacOS, etc) are others.
@@ -12,6 +24,15 @@ Welcome to the WGSExtractRepo wiki!
   - The blobs are created automatically; as much as I could make them. In some cases, hand editing is required as an algorithmic matching was not deemed feasible. Only the reference library is not built with a script. The doc is still being built to identify the correct locations of the sources for all the included the files. Some were never found or no longer exist.
   - The reference/seed_genomes spreadsheet for reference models you already know about. I created that and try to keep it current.
   - The reference/microarray folder is unique to WGSE and created manually by myself and the previous (original) author Marko Bauer. (Marko did not want his name out there and so I refer to him as Marko Farmer in the code.) I am working to overhaul that folder content and the microarray generation code. Well, for the past 3+ years. Never seem to have a large enough block of time to complete it.
+
+> The limit with samtools sort is the # of open files. Samtools tries to open hundreds of files to do the final merge sort. MacOS has a kernel setting (by default) of 250 open files. Linux and Windows is set to over 1,000. One can issue a kernel update command to extend that limit on some platforms. But it requires a reboot to take effect. So cannot be done at program start time.
+> 
+> release.json points to a latest-release.json file. That file points to all the original packages which can recreate all source files. But note that some of the packages it points too have to be separately made. For example, the cygwin release of bioinformatic tools. Most of this is scripted but some is still not as versions change and the type of edit required of files changes as well. And versions make a big difference. For example, DISCVRSeq.jar was updated to now use JRE 11+ (17+) where it was using JRE8. Some of the jar's package inside them various versions of the GATK tools; which limits the JRE version.
+> 
+> scripts/make_release.sh and scripts/make_release.txt description is the general way I make a release now. It must be run on an MacOS Mx machine due to restrictions by apple on software downloaded via ZIP file packages.
+> 
+> I historically used VMs for Apple and Linux. But they are not accurate for the resources the program sees running natively. So, in general, am not using VM's for MacOS or Windows. Ubuntu I use WSLG for and Linux micromamba the same. There is Cygwin and MSys releases for Windows. I do have updates for some of these binary packages being used on an internal v5 code base I have. They are not back ported to v4 as the code bases there cannot deal with the updated versions.
+
 
 ### Big Task Acceleration Idea
 
