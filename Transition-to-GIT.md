@@ -8,6 +8,7 @@ Both Intel and Arm CPU architectures supported in all cases.  If common script f
 * program/ and scripts/ as before except README or similar .txt unformatted text files moved to docs/ and changed to markdown (.md) format.
 
 | Old File / Folder | New File / Folder |
+| --- | --- |
 | scripts/00README_WGSEv4_scripts.txt | docs/scripts_readme.md |
 | scripts/make_release.txt | docs/release_process.md |
 | Betav4_Release_notes.txt | docs/CHANGELOG.md |
@@ -16,6 +17,4 @@ Both Intel and Arm CPU architectures supported in all cases.  If common script f
 | 00READNE_WGSEv4.txt | docs/
 | WGS Extract Users Manual (google docs) | docs/WGS Extract Manual.md |
 
-(note: Github is not rendering MD tables like it is claimed to do.)
-
-Note that the conversion of the manual from google docs did not retain any images / screenshots nor all the formatting. For example, tables were converted to MD tables but not rendered by thi GITHUb site.
+Note that the conversion of the manual from google docs did not retain any images / screenshots nor most of the formatting. For example, tables were converted to MD tables but not properly rendered by the GITHUb site.
