@@ -14,7 +14,7 @@ Both Intel and Arm CPU architectures supported in all cases.  If common script f
 | release.json and latest_release_aaaa.json | release.json |
 | WGSExtract{,_linux,_ubuntu}{.bat.sh.command} | installer_scripts/* |
 | Library{,_linux,_ubuntu}{.bat.sh.command} | installer_scripts/* |
-| scripts/00README_WGSEv4_scripts.txt | docs/scripts_readme.md |
+| scripts/00README_WGSEv4_scripts.txt | docs/scripts_readme.md, scripts/README.md |
 | scripts/make_release.txt | docs/release_process.md |
 | program/LICENSE.txt | LICENSE.txt |
 | open_source_licenses/ | docs/open_source_licenses/ |
