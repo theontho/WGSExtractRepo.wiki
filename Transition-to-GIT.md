@@ -30,18 +30,19 @@ Note that the conversion of the manual from google docs did not retain any image
 The following items are added for a number of reasons. First, the DEVelopment environment to allow developers to directly work with a GIThub checked-out repository and check it back in; without change.  Second, for sandbox work by Mac on converting shell scripts to python, etc.
 
 Files for Development environment (should be working):
-| New GIT File / Folder |
-| --- |
-| dev/, dev.py, docs/development.md |
-| base_reference/, bootstrap_scripts/ |
-| README.md |
-| pyproject.toml |
-| Aptfile, Brewfile |
-| .gitattributes, .gitignore, .python-version |
-With the above, dev.py is meant to mimic the release currently provided by make_release.sh sans only using one package for the installer and program.
+| New GIT File / Folder | Notes |
+| --- | --- |
+| dev/, dev.py, docs/development.md | New Develop and Release Support |
+| base_reference/ | To include patches in release |
+| README.md | New git general description |
+| Aptfile, Brewfile | New installer app lists for Ubuntu and Homebrew |
+| pyproject.toml , .gitattributes,<br> .gitignore, .python-version | misc support configs |
+
+With the above, dev.py is meant to mimic creating the release package currently provided by make_release.sh sans only using one package for the installer and program combined.
 
 Other files added for WIP efforts:
-| New GIT File / Folder |
-| --- |
-| new_scripts/, sandbox/python_scripts/, sandbox/install_testing/ |
-| tests/, docs/vm_test_readme.md |
+| New GIT File / Folder | Notes |
+| --- | --- |
+| sandbox/python_scripts/ | WIP Python of Shell scripts |
+| sandbox/install_testing/ | ? |
+| tests/, docs/vm_test_readme.md | ? |
