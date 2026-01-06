@@ -7,14 +7,18 @@ Both Intel and Arm CPU architectures supported in all cases.  If common script f
 
 * program/ and scripts/ as before except README or similar .txt unformatted text files moved to docs/ and changed to markdown (.md) format.
 
-| Old File / Folder | New File / Folder |
+| Old File / Folder | New GIT File / Folder |
 | --- | --- |
 | scripts/00README_WGSEv4_scripts.txt | docs/scripts_readme.md |
 | scripts/make_release.txt | docs/release_process.md |
 | Betav4_Release_notes.txt | docs/CHANGELOG.md |
+| 00README_WGSEv4.txt | _lost?_ |
 | open_source_licenses/ | docs/open_source_licenses/ |
 | release.json and latest_release_aaaa.json | release.json |
-| 00READNE_WGSEv4.txt | docs/
-| WGS Extract Users Manual (google docs) | docs/WGS Extract Manual.md |
+| reference/00README.txt | docs/reference_lib_readme.md |
+| reference/00README_genomes.txt (installed at reference/genomes/00README.txt) | docs/genome_readme.md |
+| reference/Betav4_Release_notes.txt | _lost?_ |
+| reference/seed_genomes.csv (in package program, installed at reference/genomes/genomes.csv) | base_reference/seed_genomes.csv |
+| WGS Extract Users Manual (google docs) | docs/WGS_Extract_Manual_Alphav4.md, docs/images/ |
 
 Note that the conversion of the manual from google docs did not retain any images / screenshots nor most of the formatting. For example, tables were converted to MD tables but not properly rendered by the GITHUb site.
