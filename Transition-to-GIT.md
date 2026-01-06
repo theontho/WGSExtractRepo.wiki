@@ -9,16 +9,39 @@ Both Intel and Arm CPU architectures supported in all cases.  If common script f
 
 | Old File / Folder | New GIT File / Folder |
 | --- | --- |
-| scripts/00README_WGSEv4_scripts.txt | docs/scripts_readme.md |
-| scripts/make_release.txt | docs/release_process.md |
 | Betav4_Release_notes.txt | docs/CHANGELOG.md |
 | 00README_WGSEv4.txt | _lost?_ |
-| open_source_licenses/ | docs/open_source_licenses/ |
 | release.json and latest_release_aaaa.json | release.json |
+| WGSExtract{,_linux,_ubuntu}{.bat.sh.command} | installer_scripts/* |
+| Library{,_linux,_ubuntu}{.bat.sh.command} | installer_scripts/* |
+| scripts/00README_WGSEv4_scripts.txt | docs/scripts_readme.md |
+| scripts/make_release.txt | docs/release_process.md |
+| program/LICENSE.txt | LICENSE.txt |
+| open_source_licenses/ | docs/open_source_licenses/ |
 | reference/00README.txt | docs/reference_lib_readme.md |
 | reference/00README_genomes.txt (installed at reference/genomes/00README.txt) | docs/genome_readme.md |
 | reference/Betav4_Release_notes.txt | _lost?_ |
 | reference/seed_genomes.csv (in package program, installed at reference/genomes/genomes.csv) | base_reference/seed_genomes.csv |
+| {program_package_patch}/hg38ToHg19.over.chain.gz* | base_reference/hg38ToHg19.over.chain.gz* |
 | WGS Extract Users Manual (google docs) | docs/WGS_Extract_Manual_Alphav4.md, docs/images/ |
 
-Note that the conversion of the manual from google docs did not retain any images / screenshots nor most of the formatting. For example, tables were converted to MD tables but not properly rendered by the GITHUb site.
+Note that the conversion of the manual from google docs did not retain any images / screenshots nor much of the formatting. For example, tables were converted to MD-like tables but not properly rendered by the GITHUb site. Hard breaks in tables were not properly incorporated.  We redid the conversion using a better tool but it still has many issues. Likely this will not be a part of the github nor release as enough formatting is just not available.
+
+The following items are added for a number of reasons. First, the DEVelopment environment to allow developers to directly work with a GIThub checked-out repository and check it back in; without change.  Second, for sandbox work by Mac on converting shell scripts to python, etc.
+
+Files for Development environment (should be working):
+| New GIT File / Folder |
+| --- |
+| dev/, dev.py, docs/development.md |
+| base_reference/, bootstrap_scripts/ |
+| README.md |
+| pyproject.toml |
+| Aptfile, Brewfile |
+| .gitattributes, .gitignore, .python-version |
+With the above, dev.py is meant to mimic the release currently provided by make_release.sh sans only using one package for the installer and program.
+
+Other files added for WIP efforts:
+| New GIT File / Folder |
+| --- |
+| new_scripts/, sandbox/python_scripts/, sandbox/install_testing/ |
+| tests/, docs/vm_test_readme.md |
